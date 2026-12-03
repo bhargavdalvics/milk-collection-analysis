@@ -1,0 +1,24 @@
+Step,Action,Detail,Rows_Before,Rows_After,Rows_Affected
+1,Load raw file,17 columns,217283,217283,
+2,Drop exact duplicate rows,double-uploaded shift files,217283,214707,2576.0
+3,Remove test entries,Farmer_ID = TEST,214707,214682,25.0
+4,Standardise Farmer_ID format,"8,491 IDs reformatted",214682,214682,
+5,Parse mixed date formats,"31,088 non-ISO dates converted",214682,214682,
+6,Drop invalid / out-of-range dates,e.g. year typed as 2062,214682,214676,6.0
+7,Standardise Shift labels,"23,074 values fixed (M, Morn, EVENING...)",214676,214676,
+8,Standardise Milk_Type labels,"13,055 values fixed",214676,214676,
+9,Fix Village names via Centre_Code,"9,116 typos / blanks / case issues",214676,214676,
+10,Impute Milk_Type from farmer profile,429 filled,214676,214676,
+11,Drop rows with unknown Shift,cannot be inferred,214676,214247,429.0
+12,Convert text to numbers,"2,132 rates stored as 'Rs xx.xx'",214247,214247,
+13,Fix missing decimal in Fat/SNF,637 fat + 428 SNF values divided by 10,214247,214247,
+14,Fix quantity entered in ml,420 values divided by 1000,214247,214247,
+15,Fix negative quantity (sign error),211 values,214247,214247,
+16,Analyser glitch (0% fat/SNF) -> missing,214 rows,214247,214247,
+17,Remove extreme quantity outliers,robust z > 15 vs farmer's own median,214247,214135,112.0
+18,Drop rows with missing Quantity,no basis for imputation,214135,213279,856.0
+19,Drop rows with missing Fat/SNF,quality unknown -> rate unverifiable,213279,210514,2765.0
+20,Impute Added_Water_Pct,"2,108 filled with farmer's monthly median",210514,210514,
+21,Recover missing Rate from Amount/Qty,632 filled,210514,210514,
+22,Validate physical ranges,"Fat 2-10%, SNF 6-10.5%, Qty 0.1-150 L",210514,210514,
+23,Save clean file,32 columns incl. derived features,210514,210514,

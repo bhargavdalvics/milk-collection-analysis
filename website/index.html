@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milk Collection Quality and Pricing Analysis</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2a44'/%3E%3Cpath d='M12 6h8M13 6v3a5 5 0 0 1-1 3l-1 1a5 5 0 0 0-1 3v9a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-9a5 5 0 0 0-1-3l-1-1a5 5 0 0 1-1-3V6' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="nodata" class="nodata" hidden>
+  <h1>No analysis results yet</h1>
+  <p>Run <code>python build_website.py</code> in the project folder, then refresh this page.</p>
+</div>
+<div class="app" id="app">
+  <header class="masthead">
+    <div class="mast-row wrap">
+      <div class="brand">
+        <span class="brand-mark" data-icon="milk"></span>
+        <span class="brand-title">Milk Collection</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Quality &amp; Pricing Analysis</span>
+      </div>
+      <div class="mast-meta" id="topbar"></div>
+    </div>
+  </header>
+
+  <nav class="tabsnav" aria-label="Sections">
+    <div class="wrap tabs-row" id="nav"></div>
+  </nav>
+
+  <section class="controls wrap" aria-label="Data controls">
+    <label class="ctl">
+      <span class="ctl-label">Dataset</span>
+      <select id="dsSelect"></select>
+    </label>
+    <div class="ctl" id="viewWrap">
+      <span class="ctl-label">Dairy</span>
+      <div class="seg" id="viewSeg" role="group" aria-label="Dairy filter"></div>
+      <select id="viewSelect" hidden></select>
+    </div>
+    <label class="ctl upload">
+      <input type="file" id="fileInput" accept=".csv,text/csv">
+      <span class="link-btn"><span data-icon="upload"></span>Open another CSV</span>
+    </label>
+  </section>
+
+  <main id="main" class="wrap"></main>
+
+  <footer class="foot wrap" id="sideFoot"></footer>
+</div>
+<script src="plotly.min.js"></script>
+<script src="site_data.js"></script>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
